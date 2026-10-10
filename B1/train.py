@@ -15,6 +15,7 @@
     python train.py --baseline  # CV-оценка старой модели из train.py для сравнения
 """
 import argparse
+import random
 import os
 
 import numpy as np
@@ -26,6 +27,11 @@ from sklearn.model_selection import StratifiedKFold
 SEED = 42
 SEEDS = [42]            # сиды для ансамбля (можно добавить ещё, напр. [42, 7, 2026])
 N_FOLDS = 5
+
+# Фиксируем все генераторы случайных чисел для воспроизводимости
+random.seed(SEED)
+np.random.seed(SEED)
+os.environ["PYTHONHASHSEED"] = str(SEED)
 
 BASE_CAT_COLS = ['gender', 'region', 'family_status', 'education', 'employment_type', 'smartphone_brand']
 
