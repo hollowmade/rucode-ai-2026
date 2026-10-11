@@ -17,8 +17,9 @@ train больше похожа на тест, тем хуже её угадыв
              (тестовые реплики точнее всего описывают нужный домен).
      Этап 4: метки от этапа 3, порог 0.5, вес = 99-й перцентиль.
      Разметка теста не используется — только эмбеддинги.
-  4. На последнем этапе ансамбль расширяется сетями другой формы (ARCHS):
-     ошибки разных архитектур меньше совпадают, и усреднение их гасит.
+  4. Проверено: расширение ансамбля на последнем этапе сетями другой формы
+     (--final-archs wide deep narrow, 9 сетей) дало 77.61 против 77.55 — в пределах шума
+     при втрое большем числе параметров, поэтому финальная модель — 3 сети 'wide'.
   Контест (public): A1 75.55, этап 2 76.54, этап 3 77.30, этап 4 77.55.
 
 MLP: стандартизация -> Dropout(0.2) -> [Linear -> BatchNorm -> GELU -> Dropout(0.4)] x слои
@@ -153,6 +154,8 @@ def main():
     parser.add_argument('--pseudo-tests', nargs='+', default=['public_test.npz'],
                         help='тестовые наборы (без разметки) для самообучения')
     parser.add_argument('--weights-dir', default=WEIGHTS_DIR, help='куда сохранять веса')
+    parser.add_argument('--final-archs', nargs='+', default=['wide'], choices=list(ARCHS),
+                        help='архитектуры сетей на последнем этапе')
     args = parser.parse_args()
 
     data = np.load('train.npz')
@@ -180,7 +183,7 @@ def main():
         X2 = np.vstack([Xn, Xn_pool[sure]])
         y2 = np.r_[y, P.argmax(1)[sure]]
         w2 = np.r_[w, np.full(sure.sum(), np.percentile(w, pct))]
-        archs = list(ARCHS) if stage == N_STAGES else ['wide']
+        archs = args.final_archs if stage == N_STAGES else ['wide']
         models = train_stage(stage, archs, X2, y2, w2, len(classes), extra, args.weights_dir)
     print(f"Готово. Теперь: python predict.py <тест.npz> --weights-dir {args.weights_dir}", flush=True)
 
