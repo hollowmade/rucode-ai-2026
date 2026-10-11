@@ -21,3 +21,6 @@ C1/probe/
 C1/weights/*.pt
 C1/*.log
 Task_C_MTS/
+D1/probe/
+D1/*.log
+D1/*.npy
