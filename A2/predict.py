@@ -1,34 +1,40 @@
 """
 Задача A (MTS) — предсказание ансамблем по сохранённым весам, без обучения.
 
-Запуск (сначала python train.py --stages 4):
-    python predict.py public_test.npz stage1   # ансамбль этапа 1
-    python predict.py public_test.npz stage2   # ансамбль этапа 2 (с самообучением)
-    python predict.py public_test.npz stage3   # ансамбль этапа 3
-    python predict.py public_test.npz stage4   # ансамбль этапа 4 (финальный)
+Запуск (сначала python train.py):
+    python predict.py public_test.npz                                 # финальный этап, weights/
+    python predict.py private_test.npz --weights-dir weights_private  # финал на закрытом тесте
+    python predict.py public_test.npz --stage 3                       # ансамбль другого этапа
+    python predict.py public_test.npz --arch wide                     # только сети одной формы
 Результат: submission_seed_42.npz с полями embeddings и targets.
 """
-import glob
-import sys
+import argparse
+import os
 
 import numpy as np
 import torch
 
-from train import SEED, WEIGHTS_DIR, make_model, predict_proba
+from train import ARCHS, N_STAGES, SEED, SEEDS, WEIGHTS_DIR, load_model, predict_proba, weight_path
 
 
 def main():
-    test_path = sys.argv[1] if len(sys.argv) > 1 else 'public_test.npz'
-    stage = sys.argv[2] if len(sys.argv) > 2 else 'stage4'
-    X = np.load(test_path)['embeddings'].astype(np.float32)
+    parser = argparse.ArgumentParser()
+    parser.add_argument('test_path', nargs='?', default='public_test.npz')
+    parser.add_argument('--weights-dir', default=WEIGHTS_DIR)
+    parser.add_argument('--stage', type=int, default=N_STAGES)
+    parser.add_argument('--arch', choices=list(ARCHS), help='взять только сети одной формы')
+    args = parser.parse_args()
 
-    models = []
-    for path in sorted(glob.glob(f'{WEIGHTS_DIR}/{stage}_seed*.pt')):
-        saved = torch.load(path, weights_only=False)
-        model = make_model(X.shape[1], len(saved['classes']))
-        model.load_state_dict(saved['state_dict'])
-        models.append(model)
+    X = np.load(args.test_path)['embeddings'].astype(np.float32)
+    archs = [args.arch] if args.arch else list(ARCHS)
+    paths = [weight_path(args.weights_dir, args.stage, a, s) for a in archs for s in SEEDS]
+    paths = [p for p in paths if os.path.exists(p)]
+    if not paths:
+        raise SystemExit(f"Нет весов этапа {args.stage} в {args.weights_dir}/ — сначала python train.py")
+
+    saved = torch.load(paths[0], weights_only=False)
     classes = np.array(saved['classes'])
+    models = [load_model(p, X.shape[1], len(classes)) for p in paths]
 
     P = predict_proba(models, (X - saved['mu']) / saved['sd'])
     preds = classes[P.argmax(1)]

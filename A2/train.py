@@ -10,21 +10,27 @@ train больше похожа на тест, тем хуже её угадыв
      Похожесть — вероятность "это тест" от логистической регрессии на PCA-256
      (train против public_test, out-of-fold). Вес = p / (1 - p), обрезанный в [0.05, 20].
   2. Ансамбль из 3 MLP с разными сидами (усреднение вероятностей).
-  3. Самообучение (несколько этапов): ансамбль предыдущего этапа размечает public_test,
-     уверенные ответы добавляются в обучение, и 3 MLP обучаются заново.
+  3. Самообучение (несколько этапов): ансамбль предыдущего этапа размечает тестовые
+     реплики, уверенные ответы добавляются в обучение, и MLP обучаются заново.
      Этап 2: порог уверенности 0.7, вес тестовых реплик = медиана весов train.
      Этап 3: метки от ансамбля этапа 2, порог 0.6, вес = 95-й перцентиль весов train
              (тестовые реплики точнее всего описывают нужный домен).
-     Разметка теста не используется — только эмбеддинги.
      Этап 4: метки от этапа 3, порог 0.5, вес = 99-й перцентиль.
-     Контест (public): A1 75.55, этап 2 76.54, этап 3 77.30.
+     Разметка теста не используется — только эмбеддинги.
+  4. На последнем этапе ансамбль расширяется сетями другой формы (ARCHS):
+     ошибки разных архитектур меньше совпадают, и усреднение их гасит.
+  Контест (public): A1 75.55, этап 2 76.54, этап 3 77.30, этап 4 77.55.
 
-MLP: стандартизация -> Dropout(0.2) -> Linear(2048,1024) -> BatchNorm -> GELU -> Dropout(0.4)
-     -> Linear(1024,4); AdamW + OneCycle, 40 эпох, веса классов, label smoothing 0.05.
+MLP: стандартизация -> Dropout(0.2) -> [Linear -> BatchNorm -> GELU -> Dropout(0.4)] x слои
+     -> Linear(., 4); AdamW + OneCycle, 40 эпох, веса классов, label smoothing 0.05.
 
 Запуск (рядом train.npz и public_test.npz):
-    python train.py --stages 4   # этапы 1-4 -> weights/stage{1,2,3,4}_seed*.pt
-Если веса этапа уже есть в weights/, этап не переобучается, а загружается.
+    python train.py
+        этапы 1-4 на public_test -> weights/
+    python train.py --pseudo-tests public_test.npz private_test.npz --weights-dir weights_private
+        финал: самообучение на публичном и закрытом тесте -> weights_private/
+Если веса этапа уже есть, этап не переобучается, а загружается. Этап 1 не зависит от
+--pseudo-tests, поэтому его веса берутся из weights/, если они там есть.
 Предсказание делает predict.py по сохранённым весам.
 """
 import argparse
@@ -49,18 +55,22 @@ torch.manual_seed(SEED)
 os.environ["PYTHONHASHSEED"] = str(SEED)
 torch.use_deterministic_algorithms(True)
 
-HIDDEN, DROPOUT, EPOCHS, BATCH = 1024, 0.4, 40, 512
+DROPOUT, EPOCHS, BATCH = 0.4, 40, 512
+# архитектура -> размеры скрытых слоёв; 'wide' используется на всех этапах,
+# остальные добавляются в ансамбль только на последнем этапе
+ARCHS = {'wide': (1024,), 'deep': (1024, 512), 'narrow': (512,)}
 # этап -> (порог уверенности псевдометок, перцентиль весов train для тестовых реплик)
 PSEUDO = {2: (0.7, 50), 3: (0.6, 95), 4: (0.5, 99)}
+N_STAGES = 4
 WEIGHTS_DIR = 'weights'
 
 
-def make_model(n_in, n_classes):
-    return nn.Sequential(
-        nn.Dropout(0.2),
-        nn.Linear(n_in, HIDDEN), nn.BatchNorm1d(HIDDEN), nn.GELU(), nn.Dropout(DROPOUT),
-        nn.Linear(HIDDEN, n_classes),
-    )
+def make_model(n_in, n_classes, hidden=ARCHS['wide']):
+    layers, prev = [nn.Dropout(0.2)], n_in
+    for h in hidden:
+        layers += [nn.Linear(prev, h), nn.BatchNorm1d(h), nn.GELU(), nn.Dropout(DROPOUT)]
+        prev = h
+    return nn.Sequential(*layers, nn.Linear(prev, n_classes))
 
 
 def importance_weights(X, X_test):
@@ -77,9 +87,9 @@ def importance_weights(X, X_test):
     return np.clip(p / (1 - p), 0.05, 20)
 
 
-def fit_one(Xn, y, sample_w, n_classes, seed):
+def fit_one(Xn, y, sample_w, n_classes, seed, hidden):
     torch.manual_seed(seed)
-    model = make_model(Xn.shape[1], n_classes)
+    model = make_model(Xn.shape[1], n_classes, hidden)
     Xt, yt = torch.tensor(Xn), torch.tensor(y)
     cw = torch.tensor(len(y) / (n_classes * np.bincount(y, minlength=n_classes)), dtype=torch.float32)
     sw = torch.tensor(sample_w / sample_w.mean(), dtype=torch.float32)
@@ -106,56 +116,73 @@ def predict_proba(models, X):
     return np.mean(probs, axis=0)
 
 
-def train_stage(name, Xn, y, w, n_classes, extra):
-    paths = [os.path.join(WEIGHTS_DIR, f'{name}_seed{seed}.pt') for seed in SEEDS]
-    if all(os.path.exists(pth) for pth in paths):
-        print(f"  {name}: веса уже есть, загружаем", flush=True)
-        models = []
-        for pth in paths:
-            model = make_model(Xn.shape[1], n_classes)
-            model.load_state_dict(torch.load(pth, weights_only=False)['state_dict'])
-            models.append(model)
-        return models
+def weight_path(weights_dir, stage, arch, seed):
+    """Имена 'wide' без суффикса архитектуры — совместимы с весами первых версий A2."""
+    suffix = '' if arch == 'wide' else f'_{arch}'
+    return os.path.join(weights_dir, f'stage{stage}{suffix}_seed{seed}.pt')
+
+
+def load_model(path, n_in, n_classes):
+    saved = torch.load(path, weights_only=False)
+    model = make_model(n_in, n_classes, tuple(saved.get('hidden', ARCHS['wide'])))
+    model.load_state_dict(saved['state_dict'])
+    return model
+
+
+def train_stage(stage, archs, Xn, y, w, n_classes, extra, weights_dir):
     models = []
-    for seed in SEEDS:
-        print(f"  {name}: обучаем MLP с сидом {seed}", flush=True)
-        model = fit_one(Xn, y, w, n_classes, seed)
-        torch.save({'state_dict': model.state_dict(), **extra}, os.path.join(WEIGHTS_DIR, f'{name}_seed{seed}.pt'))
-        models.append(model)
+    for arch in archs:
+        for seed in SEEDS:
+            path = weight_path(weights_dir, stage, arch, seed)
+            fallback = weight_path(WEIGHTS_DIR, stage, arch, seed)
+            if stage == 1 and not os.path.exists(path) and os.path.exists(fallback):
+                path = fallback   # этап 1 не зависит от --pseudo-tests
+            if os.path.exists(path):
+                print(f"  этап {stage} {arch} сид {seed}: веса уже есть, загружаем", flush=True)
+                models.append(load_model(path, Xn.shape[1], n_classes))
+                continue
+            print(f"  этап {stage} {arch} сид {seed}: обучаем", flush=True)
+            model = fit_one(Xn, y, w, n_classes, seed, ARCHS[arch])
+            torch.save({'state_dict': model.state_dict(), 'hidden': list(ARCHS[arch]), **extra}, path)
+            models.append(model)
     return models
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--stages', type=int, default=4, help='сколько этапов обучить (1 = без самообучения)')
+    parser.add_argument('--pseudo-tests', nargs='+', default=['public_test.npz'],
+                        help='тестовые наборы (без разметки) для самообучения')
+    parser.add_argument('--weights-dir', default=WEIGHTS_DIR, help='куда сохранять веса')
     args = parser.parse_args()
 
     data = np.load('train.npz')
     X, y_str = data['embeddings'].astype(np.float32), data['targets']
-    X_test = np.load('public_test.npz')['embeddings'].astype(np.float32)
+    X_public = np.load('public_test.npz')['embeddings'].astype(np.float32)
+    X_pool = np.vstack([np.load(p)['embeddings'].astype(np.float32) for p in args.pseudo_tests])
     classes = np.unique(y_str)
     y = np.searchsorted(classes, y_str)
-    os.makedirs(WEIGHTS_DIR, exist_ok=True)
+    os.makedirs(args.weights_dir, exist_ok=True)
+    print(f"Самообучение на: {', '.join(args.pseudo_tests)} ({len(X_pool)} реплик); веса -> {args.weights_dir}/", flush=True)
 
-    print("Считаем веса важности (похожесть реплик train на тест)...", flush=True)
-    w = importance_weights(X, X_test)
+    print("Считаем веса важности (похожесть реплик train на публичный тест)...", flush=True)
+    w = importance_weights(X, X_public)
     mu, sd = X.mean(0), X.std(0) + 1e-6
-    Xn, Xn_test = (X - mu) / sd, (X_test - mu) / sd
+    Xn, Xn_pool = (X - mu) / sd, (X_pool - mu) / sd
     extra = {'mu': mu, 'sd': sd, 'classes': classes.tolist()}
 
-    models = train_stage('stage1', Xn, y, w, len(classes), extra)
-    print("Этап 1 готов: python predict.py public_test.npz stage1", flush=True)
-    for stage in range(2, args.stages + 1):
+    models = train_stage(1, ['wide'], Xn, y, w, len(classes), extra, args.weights_dir)
+    for stage in range(2, N_STAGES + 1):
         conf, pct = PSEUDO[stage]
-        P = predict_proba(models, Xn_test)
+        P = predict_proba(models, Xn_pool)
         sure = P.max(1) >= conf
         print(f"Этап {stage}: псевдометок {sure.sum()} из {len(P)} (p >= {conf}), "
               f"вес тестовых реплик = {pct}-й перцентиль", flush=True)
-        X2 = np.vstack([Xn, Xn_test[sure]])
+        X2 = np.vstack([Xn, Xn_pool[sure]])
         y2 = np.r_[y, P.argmax(1)[sure]]
         w2 = np.r_[w, np.full(sure.sum(), np.percentile(w, pct))]
-        models = train_stage(f'stage{stage}', X2, y2, w2, len(classes), extra)
-        print(f"Этап {stage} готов: python predict.py public_test.npz stage{stage}", flush=True)
+        archs = list(ARCHS) if stage == N_STAGES else ['wide']
+        models = train_stage(stage, archs, X2, y2, w2, len(classes), extra, args.weights_dir)
+    print(f"Готово. Теперь: python predict.py <тест.npz> --weights-dir {args.weights_dir}", flush=True)
 
 
 if __name__ == '__main__':
