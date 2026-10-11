@@ -16,13 +16,14 @@ train больше похожа на тест, тем хуже её угадыв
      Этап 3: метки от ансамбля этапа 2, порог 0.6, вес = 95-й перцентиль весов train
              (тестовые реплики точнее всего описывают нужный домен).
      Разметка теста не используется — только эмбеддинги.
-     Контест (public): A1 75.55, этап 2 76.54.
+     Этап 4: метки от этапа 3, порог 0.5, вес = 99-й перцентиль.
+     Контест (public): A1 75.55, этап 2 76.54, этап 3 77.30.
 
 MLP: стандартизация -> Dropout(0.2) -> Linear(2048,1024) -> BatchNorm -> GELU -> Dropout(0.4)
      -> Linear(1024,4); AdamW + OneCycle, 40 эпох, веса классов, label smoothing 0.05.
 
 Запуск (рядом train.npz и public_test.npz):
-    python train.py --stages 3   # этапы 1-3 -> weights/stage{1,2,3}_seed*.pt
+    python train.py --stages 4   # этапы 1-4 -> weights/stage{1,2,3,4}_seed*.pt
 Если веса этапа уже есть в weights/, этап не переобучается, а загружается.
 Предсказание делает predict.py по сохранённым весам.
 """
@@ -50,7 +51,7 @@ torch.use_deterministic_algorithms(True)
 
 HIDDEN, DROPOUT, EPOCHS, BATCH = 1024, 0.4, 40, 512
 # этап -> (порог уверенности псевдометок, перцентиль весов train для тестовых реплик)
-PSEUDO = {2: (0.7, 50), 3: (0.6, 95)}
+PSEUDO = {2: (0.7, 50), 3: (0.6, 95), 4: (0.5, 99)}
 WEIGHTS_DIR = 'weights'
 
 
@@ -126,7 +127,7 @@ def train_stage(name, Xn, y, w, n_classes, extra):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--stages', type=int, default=3, help='сколько этапов обучить (1 = без самообучения)')
+    parser.add_argument('--stages', type=int, default=4, help='сколько этапов обучить (1 = без самообучения)')
     args = parser.parse_args()
 
     data = np.load('train.npz')

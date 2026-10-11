@@ -1,10 +1,11 @@
 """
 Задача A (MTS) — предсказание ансамблем по сохранённым весам, без обучения.
 
-Запуск (сначала python train.py --stages 3):
+Запуск (сначала python train.py --stages 4):
     python predict.py public_test.npz stage1   # ансамбль этапа 1
     python predict.py public_test.npz stage2   # ансамбль этапа 2 (с самообучением)
     python predict.py public_test.npz stage3   # ансамбль этапа 3
+    python predict.py public_test.npz stage4   # ансамбль этапа 4 (финальный)
 Результат: submission_seed_42.npz с полями embeddings и targets.
 """
 import glob
@@ -18,7 +19,7 @@ from train import SEED, WEIGHTS_DIR, make_model, predict_proba
 
 def main():
     test_path = sys.argv[1] if len(sys.argv) > 1 else 'public_test.npz'
-    stage = sys.argv[2] if len(sys.argv) > 2 else 'stage3'
+    stage = sys.argv[2] if len(sys.argv) > 2 else 'stage4'
     X = np.load(test_path)['embeddings'].astype(np.float32)
 
     models = []
