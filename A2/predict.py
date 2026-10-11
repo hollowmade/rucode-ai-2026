@@ -2,10 +2,10 @@
 Задача A (MTS) — предсказание ансамблем по сохранённым весам, без обучения.
 
 Запуск (сначала python train.py):
-    python predict.py public_test.npz --arch wide                     # финальная модель (3 сети)
+    python predict.py public_test.npz                                 # финальная модель (9 сетей)
     python predict.py private_test.npz --weights-dir weights_private  # финал на закрытом тесте
     python predict.py public_test.npz --stage 3                       # ансамбль другого этапа
-    python predict.py public_test.npz                                 # все сети этапа, что есть в weights/
+    python predict.py public_test.npz --arch wide                     # только 3 сети 'wide' (77.55)
 Результат: submission_seed_42.npz с полями embeddings и targets.
 """
 import argparse
