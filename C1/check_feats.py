@@ -1,20 +1,34 @@
-# Проверка: train.py считает признаки бит-в-бит как в кэшах экспериментов (первые 20 записей)
+# Проверка: train.py считает все 8 видов признаков бит-в-бит как в кэшах экспериментов (первые 20 записей)
 import glob, sys
 import numpy as np, pandas as pd
 import train as T
 sys.stdout.reconfigure(encoding='utf-8')
-m = T.load_xlsr()
+ex = T.Extractor()
 meta = pd.read_csv('train_data/targets.txt', sep=' ', header=None, names=['speaker', 'file', 'x', 'attack', 'label'])
-rng = np.random.default_rng(42); ref = np.load('cache_xlsr/train_full_feats.npy')
-print('слой 1 (train):', all(np.array_equal(T.feat_L1(T.run(m, T.prepare(T.path_of(f), rng)), 9), ref[i, 1]) for i, f in enumerate(meta.file[:20])))
-sel = pd.read_csv('cache_cnn/train_meta.csv'); rng = np.random.default_rng(42)
-h, c = np.load('cache_cnn/train_hid.npy'), np.load('cache_cnn/train_cnn.npy'); r0 = r1 = True
+ref = {'xlsr_L1': np.load('cache_xlsr/train_full_feats.npy')[:, 1], 'spec_pa150': np.load('cache_spec/train_full_feats.npy'),
+       'phase_pa150': np.load('cache_phase/train_full_feats.npy')}
+rng, ok = np.random.default_rng(42), {k: True for k in ref}
+for i, f in enumerate(meta.file[:20]):
+    for k, v in ex.full_pass(T.prepare(T.path_of(f), rng), 9).items():
+        ok[k] &= np.array_equal(v, ref[k][i])
+print('проход 1 (весь train):', ok)
+sel = T.subset_700(meta)
+assert (sel.file.values == pd.read_csv('cache_cnn/train_meta.csv').file.values).all()
+ref = {'xlsr_L0': np.load('cache_cnn/train_hid.npy')[:, 0], 'xlsr_cnn': np.load('cache_cnn/train_cnn.npy'),
+       'whisper_L0': np.load('cache_whisper/train_feats.npy')[:, 0], 'logmel': np.load('cache_whisper_ms/train_feats.npy')[:, 0, 1536:1696],
+       'spec': np.load('cache_spec/train_feats.npy')}
+rng, ok = np.random.default_rng(42), {k: True for k in ref}
 for i, f in enumerate(sel.file[:20]):
-    a, b = T.feat_L0_cnn(T.run(m, T.prepare(T.path_of(f), rng))); r0 &= np.array_equal(a, h[i, 0]); r1 &= np.array_equal(b, c[i])
-print('слой 0 / cnn (train):', r0, r1)
+    for k, v in ex.sub_pass(T.prepare(T.path_of(f), rng)).items():
+        ok[k] &= np.array_equal(v, ref[k][i])
+print('проход 2 (подвыборка):', ok)
 p = sorted(glob.glob('public_test/*.wav'))[:20]
-tx, th, tc = np.load('cache_xlsr/public_test_feats.npy'), np.load('cache_cnn/public_test_hid.npy'), np.load('cache_cnn/public_test_cnn.npy')
-o = [T.run(m, T.prepare(q)) for q in p]
-print('тест: слой 1', all(np.array_equal(T.feat_L1(x, 25), tx[i, 1]) for i, x in enumerate(o)),
-      ' слой 0', all(np.array_equal(T.feat_L0_cnn(x)[0], th[i, 0]) for i, x in enumerate(o)),
-      ' cnn', all(np.array_equal(T.feat_L0_cnn(x)[1], tc[i]) for i, x in enumerate(o)))
+ref = {'xlsr_L1': np.load('cache_xlsr/public_test_feats.npy')[:, 1], 'xlsr_L0': np.load('cache_cnn/public_test_hid.npy')[:, 0],
+       'xlsr_cnn': np.load('cache_cnn/public_test_cnn.npy'), 'whisper_L0': np.load('cache_whisper/public_test_feats.npy')[:, 0],
+       'logmel': np.load('cache_whisper_ms/public_test_feats.npy')[:, 0, 1536:1696], 'spec': np.load('cache_spec/public_test_feats.npy'),
+       'spec_pa150': np.load('cache_spec/public_test_feats.npy'), 'phase_pa150': np.load('cache_phase/public_test_feats.npy')}
+ok = {k: True for k in ref}
+for i, q in enumerate(p):
+    for k, v in ex.test_pass(T.prepare(q)).items():
+        ok[k] &= np.array_equal(v, ref[k][i])
+print('тест:', ok)
