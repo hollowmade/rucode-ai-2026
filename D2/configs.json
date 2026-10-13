@@ -1,0 +1,3665 @@
+[
+ {
+  "name": "d1_mcs50_n1000",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 42,
+    "verbose": -1
+   }
+  ]
+ },
+ {
+  "name": "d1_mcs100_n1200",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 42,
+    "verbose": -1
+   }
+  ]
+ },
+ {
+  "name": "d1_mcs100_n1000",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 42,
+    "verbose": -1
+   }
+  ]
+ },
+ {
+  "name": "d1_mcs100_n1000_5seeds",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 42,
+    "verbose": -1
+   },
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 1,
+    "verbose": -1
+   },
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 2,
+    "verbose": -1
+   },
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 3,
+    "verbose": -1
+   },
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 4,
+    "verbose": -1
+   }
+  ]
+ },
+ {
+  "name": "d1_mcs100_n1200_5seeds",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 42,
+    "verbose": -1
+   },
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 1,
+    "verbose": -1
+   },
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 2,
+    "verbose": -1
+   },
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 3,
+    "verbose": -1
+   },
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 4,
+    "verbose": -1
+   }
+  ]
+ },
+ {
+  "name": "mcs30_n1400",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 30,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 42,
+    "verbose": -1
+   }
+  ]
+ },
+ {
+  "name": "ss1_cs05_n1200",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 42,
+    "verbose": -1
+   }
+  ]
+ },
+ {
+  "name": "msg5_n1200",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 42,
+    "verbose": -1,
+    "min_split_gain": 5
+   }
+  ]
+ },
+ {
+  "name": "mb63_n1200",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 42,
+    "verbose": -1,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "l2_10_n1400",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 10,
+    "random_state": 42,
+    "verbose": -1
+   }
+  ]
+ },
+ {
+  "name": "mcs20_n1400",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 20,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 42,
+    "verbose": -1
+   }
+  ]
+ },
+ {
+  "name": "cs08_n1200",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1,
+    "random_state": 42,
+    "verbose": -1
+   }
+  ]
+ },
+ {
+  "name": "mcs50_n1400",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1,
+    "random_state": 42,
+    "verbose": -1
+   }
+  ]
+ },
+ {
+  "name": "rand000",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 20,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0.0,
+    "random_state": 654571,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand001",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 20,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 10.0,
+    "random_state": 975622,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand002",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.4,
+    "reg_lambda": 10.0,
+    "random_state": 500352,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand003",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 100,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 0.0,
+    "random_state": 893121,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand004",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 50,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 10.0,
+    "random_state": 546569,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand005",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 5.0,
+    "random_state": 686478,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand006",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 50,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 1.0,
+    "random_state": 832678,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand007",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 0.0,
+    "random_state": 841692,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand008",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 20,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.4,
+    "reg_lambda": 10.0,
+    "random_state": 199909,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand009",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 20,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 1.0,
+    "random_state": 114530,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand010",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 20,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0.0,
+    "random_state": 574601,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand011",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 30,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0.0,
+    "random_state": 30818,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand012",
+  "models": [
+   {
+    "n_estimators": 1600,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 100,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 10.0,
+    "random_state": 34693,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand013",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 30,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 10.0,
+    "random_state": 661916,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand014",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 20,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0.0,
+    "random_state": 722359,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand015",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0.0,
+    "random_state": 497330,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand016",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 30,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 0.0,
+    "random_state": 630282,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand017",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 1.0,
+    "random_state": 778751,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand018",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 20,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.4,
+    "reg_lambda": 5.0,
+    "random_state": 447024,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand019",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 75,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0.0,
+    "random_state": 84445,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand020",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 20,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 0.0,
+    "random_state": 660599,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand021",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 20,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1.0,
+    "random_state": 925120,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand022",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 30,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1.0,
+    "random_state": 151499,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand023",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 20,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 10.0,
+    "random_state": 486658,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand024",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0,
+    "random_state": 807597,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand025",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 10.0,
+    "random_state": 21613,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand026",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 30,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 0.0,
+    "random_state": 315692,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand027",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 75,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 0.0,
+    "random_state": 726994,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand028",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 100,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.4,
+    "reg_lambda": 5.0,
+    "random_state": 236456,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand029",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 75,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 0.0,
+    "random_state": 905532,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand030",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 20,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 10.0,
+    "random_state": 435097,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand031",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 0.0,
+    "random_state": 26418,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand032",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 30,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 0.0,
+    "random_state": 790518,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand033",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 20,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 1.0,
+    "random_state": 165674,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand034",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 75,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "random_state": 515154,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand035",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 20,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 0.0,
+    "random_state": 146128,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand036",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 75,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1.0,
+    "random_state": 12841,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand037",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 10.0,
+    "random_state": 326567,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand038",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 75,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0.0,
+    "random_state": 595057,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand039",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 50,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 0.0,
+    "random_state": 472762,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand040",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1.0,
+    "random_state": 621503,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand041",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 100,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 10.0,
+    "random_state": 33988,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand042",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 20,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1.0,
+    "random_state": 794031,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand043",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 30,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1.0,
+    "random_state": 174662,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand044",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 20,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 10.0,
+    "random_state": 520756,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand045",
+  "models": [
+   {
+    "n_estimators": 1600,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 75,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5.0,
+    "random_state": 491483,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand046",
+  "models": [
+   {
+    "n_estimators": 1600,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 30,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 0.0,
+    "random_state": 172462,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand047",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 75,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 10.0,
+    "random_state": 659607,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand048",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.4,
+    "reg_lambda": 5.0,
+    "random_state": 766036,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand049",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 30,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.4,
+    "reg_lambda": 5.0,
+    "random_state": 944879,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand050",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 100,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 10.0,
+    "random_state": 421327,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand051",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 50,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 10.0,
+    "random_state": 706958,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand052",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 20,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "random_state": 267199,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand053",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 50,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5.0,
+    "random_state": 183661,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand054",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 20,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 0.0,
+    "random_state": 450026,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand055",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 50,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 0.0,
+    "random_state": 180251,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand056",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 30,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 0.0,
+    "random_state": 628308,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand057",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 50,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 0.0,
+    "random_state": 545213,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand058",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 10.0,
+    "random_state": 641917,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand059",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0,
+    "random_state": 995912,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand060",
+  "models": [
+   {
+    "n_estimators": 1600,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 30,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 10.0,
+    "random_state": 744442,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand061",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 50,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1.0,
+    "random_state": 862679,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand062",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 50,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0.0,
+    "random_state": 262683,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand063",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 30,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 10.0,
+    "random_state": 395582,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand064",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 50,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5.0,
+    "random_state": 492936,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand065",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 50,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.4,
+    "reg_lambda": 0.0,
+    "random_state": 520172,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand066",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 100,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 10.0,
+    "random_state": 15273,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand067",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 75,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 5.0,
+    "random_state": 510850,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand068",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 30,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 10.0,
+    "random_state": 435235,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand069",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 30,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 0.0,
+    "random_state": 546403,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand070",
+  "models": [
+   {
+    "n_estimators": 1600,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 20,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 10.0,
+    "random_state": 117713,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand071",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 30,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 10.0,
+    "random_state": 7388,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand072",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 30,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0,
+    "random_state": 933832,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand073",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1.0,
+    "random_state": 232112,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand074",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 30,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.4,
+    "reg_lambda": 10.0,
+    "random_state": 514939,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand075",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 20,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 10.0,
+    "random_state": 57758,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand076",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 100,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "random_state": 422611,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand077",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 75,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0,
+    "random_state": 888032,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand078",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 100,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 1.0,
+    "random_state": 430707,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand079",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 30,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 10.0,
+    "random_state": 225403,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand080",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 20,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 0.0,
+    "random_state": 569350,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand081",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 20,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5.0,
+    "random_state": 56475,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand082",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 20,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "random_state": 841486,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand083",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 10.0,
+    "random_state": 816644,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand084",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 10.0,
+    "random_state": 502069,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand085",
+  "models": [
+   {
+    "n_estimators": 1600,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 10.0,
+    "random_state": 960688,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand086",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 100,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 10.0,
+    "random_state": 127864,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand087",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 75,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 1.0,
+    "random_state": 148907,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand088",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 75,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1.0,
+    "random_state": 292916,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand089",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 50,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 10.0,
+    "random_state": 249132,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand090",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 0.0,
+    "random_state": 380695,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand091",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 10.0,
+    "random_state": 881266,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand092",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1.0,
+    "random_state": 48506,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand093",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 20,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 5.0,
+    "random_state": 388319,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand094",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 30,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 0.0,
+    "random_state": 253963,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand095",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 30,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5.0,
+    "random_state": 238531,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand096",
+  "models": [
+   {
+    "n_estimators": 1600,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 75,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 10.0,
+    "random_state": 214179,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand097",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 50,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 10.0,
+    "random_state": 375775,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand098",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 30,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0,
+    "random_state": 888994,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand099",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 20,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0,
+    "random_state": 931499,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand100",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 20,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1.0,
+    "random_state": 20442,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand101",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 75,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1.0,
+    "random_state": 301532,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand102",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 20,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 5.0,
+    "random_state": 755013,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand103",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 30,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0,
+    "random_state": 128583,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand104",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 100,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 10.0,
+    "random_state": 710387,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand105",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 75,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "random_state": 155707,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand106",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 20,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 10.0,
+    "random_state": 876071,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand107",
+  "models": [
+   {
+    "n_estimators": 1600,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0.0,
+    "random_state": 871420,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand108",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 30,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0.0,
+    "random_state": 177683,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand109",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 0.0,
+    "random_state": 244146,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand110",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 50,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5.0,
+    "random_state": 531082,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand111",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 20,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 10.0,
+    "random_state": 871207,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand112",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 30,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 0.0,
+    "random_state": 766521,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand113",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1.0,
+    "random_state": 797943,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand114",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 30,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5.0,
+    "random_state": 699289,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand115",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 10.0,
+    "random_state": 978135,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand116",
+  "models": [
+   {
+    "n_estimators": 1600,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 50,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 0.0,
+    "random_state": 779609,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand117",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 75,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.4,
+    "reg_lambda": 1.0,
+    "random_state": 541466,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand118",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0,
+    "random_state": 602364,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand119",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 100,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 5.0,
+    "random_state": 475196,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand120",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 30,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1.0,
+    "random_state": 748858,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand121",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 100,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 0.0,
+    "random_state": 51492,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand122",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 100,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1.0,
+    "random_state": 633303,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand123",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 30,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0,
+    "random_state": 633900,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand124",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 20,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0.0,
+    "random_state": 875636,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand125",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 30,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 10.0,
+    "random_state": 449370,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand126",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 100,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 5.0,
+    "random_state": 813759,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand127",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 30,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 10.0,
+    "random_state": 598456,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand128",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 75,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0,
+    "random_state": 352337,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand129",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 0.0,
+    "random_state": 796326,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand130",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 75,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 10.0,
+    "random_state": 288549,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand131",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 75,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 0.0,
+    "random_state": 113266,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand132",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 1.0,
+    "random_state": 30721,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand133",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 20,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 10.0,
+    "random_state": 223047,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand134",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 100,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.4,
+    "reg_lambda": 1.0,
+    "random_state": 498124,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand135",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 75,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 10.0,
+    "random_state": 532996,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand136",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 75,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1.0,
+    "random_state": 506231,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand137",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5.0,
+    "random_state": 812644,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand138",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 30,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5.0,
+    "random_state": 460382,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand139",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 20,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 10.0,
+    "random_state": 263369,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand140",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 50,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0.0,
+    "random_state": 775881,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand141",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 75,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.4,
+    "reg_lambda": 5.0,
+    "random_state": 921273,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand142",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 75,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0.0,
+    "random_state": 287363,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand143",
+  "models": [
+   {
+    "n_estimators": 1600,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 0.0,
+    "random_state": 839916,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand144",
+  "models": [
+   {
+    "n_estimators": 1600,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 100,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "random_state": 100917,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand145",
+  "models": [
+   {
+    "n_estimators": 1600,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 50,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5.0,
+    "random_state": 785467,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand146",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 75,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0,
+    "random_state": 805154,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand147",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 20,
+    "subsample": 0.7,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1.0,
+    "random_state": 149257,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand148",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 75,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5.0,
+    "random_state": 88741,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand149",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 100,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 10.0,
+    "random_state": 307807,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand150",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 5.0,
+    "random_state": 927601,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand151",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 75,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 5.0,
+    "random_state": 73820,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand152",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 50,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5.0,
+    "random_state": 929456,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand153",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 20,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 10.0,
+    "random_state": 451553,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand154",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 75,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5.0,
+    "random_state": 967115,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand155",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0.0,
+    "random_state": 842942,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand156",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0.0,
+    "random_state": 21193,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand157",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 30,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 1.0,
+    "random_state": 562922,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand158",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 30,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1.0,
+    "random_state": 794866,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand159",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 20,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 0.0,
+    "random_state": 467541,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand160",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 50,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 10.0,
+    "random_state": 740682,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand161",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 30,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.4,
+    "reg_lambda": 1.0,
+    "random_state": 596302,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand162",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 20,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 10.0,
+    "random_state": 142482,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand163",
+  "models": [
+   {
+    "n_estimators": 1100,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 75,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1.0,
+    "random_state": 50820,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand164",
+  "models": [
+   {
+    "n_estimators": 1600,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 100,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1.0,
+    "random_state": 682629,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand165",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 30,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.4,
+    "reg_lambda": 0.0,
+    "random_state": 204526,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand166",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 20,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 10.0,
+    "random_state": 961809,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand167",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 30,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 0.0,
+    "random_state": 433415,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand168",
+  "models": [
+   {
+    "n_estimators": 1200,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1.0,
+    "random_state": 971230,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand169",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 30,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 0.0,
+    "random_state": 635027,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand170",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 30,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 10.0,
+    "random_state": 373236,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 255
+   }
+  ]
+ },
+ {
+  "name": "rand171",
+  "models": [
+   {
+    "n_estimators": 1600,
+    "learning_rate": 0.01,
+    "num_leaves": 11,
+    "min_child_samples": 20,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5.0,
+    "random_state": 557208,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand172",
+  "models": [
+   {
+    "n_estimators": 1000,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 75,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 0.0,
+    "random_state": 11345,
+    "verbose": -1,
+    "min_split_gain": 0.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand173",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 23,
+    "min_child_samples": 50,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5.0,
+    "random_state": 365418,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 127
+   }
+  ]
+ },
+ {
+  "name": "rand174",
+  "models": [
+   {
+    "n_estimators": 1300,
+    "learning_rate": 0.01,
+    "num_leaves": 15,
+    "min_child_samples": 30,
+    "subsample": 1.0,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 10.0,
+    "random_state": 55229,
+    "verbose": -1,
+    "min_split_gain": 5.0,
+    "max_bin": 63
+   }
+  ]
+ },
+ {
+  "name": "rand175",
+  "models": [
+   {
+    "n_estimators": 1400,
+    "learning_rate": 0.01,
+    "num_leaves": 19,
+    "min_child_samples": 75,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5.0,
+    "random_state": 991354,
+    "verbose": -1,
+    "min_split_gain": 2.0,
+    "max_bin": 255
+   }
+  ]
+ }
+]

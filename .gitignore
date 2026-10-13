@@ -24,3 +24,8 @@ Task_C_MTS/
 D1/probe/
 D1/*.log
 D1/*.npy
+D1/exp2/*.npy
+D1/exp2/*.log
+D2/weights/
+D2/*.log
+D2/experiments/
