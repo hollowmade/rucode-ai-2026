@@ -19,14 +19,18 @@
   spec           STFT-спектр 257 полос: mean/std/перц./std разн.    подвыборка 700/атака 0.001 4
   spec_pa150     то же                                              150 подделок/атака   0.01  4
   phase_pa150    фаза: мгн. частота и групповая задержка            150 подделок/атака   0.001 3
+  mod_pa150      модуляционный спектр: 20 мел-полос × 8 полос        150 подделок/атака   0.001 2
+                 частот модуляции 0.5–25 Гц (насколько «живо» меняется громкость)
 Итоговый score — взвешенное среднее рангов (predict.py). XLS-R и Whisper — общие претрейны
 (не анти-спуфинг), заморожены, fp16 на GPU. Тишина в начале и конце обрезается, записи train
 режутся на случайные куски 2–4.5 с (как в тесте). Обучение — только на train этой задачи.
 
-Публичный тест (ROC-AUC): XLS-R слой 1 — 0.9268 ... смесь без фазы — 0.9801, финальная — 0.9862.
+Публичный тест (ROC-AUC): XLS-R слой 1 — 0.9268 ... смесь без фазы — 0.9801, + фаза — 0.9862,
++ модуляционный спектр (финальная, 9 моделей) — 0.9879. Модуляционный спектр сам по себе слабый (0.6167),
+но почти не похож на остальные модели и поднимает смесь.
 
 Запуск (рядом папка train_data/ с flac/ и targets.txt из train.zip):
-    python train.py      # -> weights/blend8.joblib (около 30 мин на GPU)
+    python train.py      # -> weights/blend9.joblib (около 50 мин на GPU)
 Предсказание — predict.py.
 """
 import os
@@ -55,8 +59,8 @@ DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
 # имя -> (набор обучения, C, вес в смеси)
 COMPONENTS = {'xlsr_L1': ('full', 0.1, 2), 'xlsr_L0': ('sub700', 0.1, 1), 'xlsr_cnn': ('sub700', 0.1, 1),
               'whisper_L0': ('sub700', 0.1, 2), 'logmel': ('sub700', 0.01, 1), 'spec': ('sub700', 0.001, 4),
-              'spec_pa150': ('pa150', 0.01, 4), 'phase_pa150': ('pa150', 0.001, 3)}
-FULL_FEATS = ['xlsr_L1', 'spec_pa150', 'phase_pa150']       # считаются на проходе по всему train
+              'spec_pa150': ('pa150', 0.01, 4), 'phase_pa150': ('pa150', 0.001, 3), 'mod_pa150': ('pa150', 0.001, 2)}
+FULL_FEATS = ['xlsr_L1', 'spec_pa150', 'phase_pa150', 'mod_pa150']       # считаются на проходе по всему train
 SUB_FEATS = ['xlsr_L0', 'xlsr_cnn', 'whisper_L0', 'logmel', 'spec']
 
 
@@ -88,6 +92,22 @@ def path_of(f):
 
 
 # ---------- извлекатели признаков ----------
+MOD_EDGES = [0.5, 1, 2, 4, 6, 8, 12, 16, 25]           # Гц, полосы частот модуляции
+
+
+def mel_fb(n_fft, n_mels, sr=SR):
+    """Треугольные фильтры по мел-шкале [n_mels, n_fft/2+1]."""
+    mel = lambda f: 2595 * np.log10(1 + f / 700)
+    imel = lambda m: 700 * (10 ** (m / 2595) - 1)
+    pts = imel(np.linspace(mel(0), mel(sr / 2), n_mels + 2))
+    freqs = np.linspace(0, sr / 2, n_fft // 2 + 1)
+    fb = np.zeros((n_mels, len(freqs)), np.float32)
+    for i in range(n_mels):
+        l, c, r = pts[i], pts[i + 1], pts[i + 2]
+        fb[i] = np.clip(np.minimum((freqs - l) / (c - l), (r - freqs) / (r - c)), 0, None)
+    return torch.tensor(fb, device=DEVICE)
+
+
 class Extractor:
     def __init__(self):
         half = DEVICE == 'cuda'
@@ -99,6 +119,7 @@ class Extractor:
         self.dtype = torch.float16 if half else torch.float32
         self.win400 = torch.hann_window(400).to(DEVICE)
         self.expected = (2 * np.pi * 160 * torch.arange(257, device=DEVICE) / 512)[:, None]
+        self.fb = mel_fb(512, 20)
 
     @torch.no_grad()
     def xlsr_out(self, x):
@@ -151,10 +172,23 @@ class Extractor:
         a, b = ms(inst, inst_w); c, d = ms(gd, gd_w)
         return torch.cat([a, b, c, d]).cpu().numpy().astype(np.float32)
 
+    def mod(self, x):
+        """Модуляционный спектр: лог-энергия 20 мел-полос во времени -> БПФ по времени -> мощность
+        в 8 полосах частот модуляции 0.5–25 Гц (20 × 8 = 160 чисел)."""
+        X = torch.stft(torch.tensor(x).to(DEVICE), n_fft=512, hop_length=160, win_length=400, window=self.win400, return_complex=True)
+        E = torch.log(self.fb @ (X.abs() ** 2) + 1e-8)
+        E = E - E.mean(1, keepdim=True)
+        n = max(E.shape[1], 256)
+        M = torch.fft.rfft(E, n=n, dim=1).abs() ** 2
+        f = torch.fft.rfftfreq(n, 1 / (SR / 160)).to(DEVICE)
+        bands = [torch.log(M[:, (f >= lo) & (f < hi)].mean(1) + 1e-8) for lo, hi in zip(MOD_EDGES[:-1], MOD_EDGES[1:])]
+        return torch.cat(bands).cpu().numpy().astype(np.float32)
+
     def full_pass(self, x, n_layers):
         f = {'xlsr_L1': self.xlsr_L1(self.xlsr_out(x), n_layers)}
         f['spec_pa150'], X = self.spec(x)
         f['phase_pa150'] = self.phase(X)
+        f['mod_pa150'] = self.mod(x)
         return f
 
     def sub_pass(self, x):
@@ -172,6 +206,7 @@ class Extractor:
         f['whisper_L0'], f['logmel'] = self.whisper_feats(x)
         f['spec'], X = self.spec(x)
         f['spec_pa150'], f['phase_pa150'] = f['spec'], self.phase(X)
+        f['mod_pa150'] = self.mod(x)
         return f
 
 
@@ -232,8 +267,8 @@ def main():
             .fit(X.astype(np.float32), y)
         print(f"  {name}: обучено на {len(y)} записях", flush=True)
     os.makedirs('weights', exist_ok=True)
-    joblib.dump({'clfs': clfs, 'weights': {k: w for k, (_, _, w) in COMPONENTS.items()}}, 'weights/blend8.joblib')
-    print("Готово: weights/blend8.joblib. Теперь: python predict.py public_test", flush=True)
+    joblib.dump({'clfs': clfs, 'weights': {k: w for k, (_, _, w) in COMPONENTS.items()}}, 'weights/blend9.joblib')
+    print("Готово: weights/blend9.joblib. Теперь: python predict.py public_test", flush=True)
 
 
 if __name__ == '__main__':

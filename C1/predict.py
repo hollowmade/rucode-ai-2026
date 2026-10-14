@@ -4,7 +4,7 @@
     python predict.py public_test     # папка с .wav
     python predict.py private_test
 Результат: submission_seed_42.csv (idx, score), score — уверенность, что запись поддельная:
-взвешенное среднее рангов 8 моделей (для ROC-AUC важен только порядок записей).
+взвешенное среднее рангов 9 моделей (для ROC-AUC важен только порядок записей).
 """
 import glob
 import os
@@ -26,7 +26,7 @@ def order_key(path):
 def main():
     folder = sys.argv[1] if len(sys.argv) > 1 else 'public_test'
     paths = sorted(glob.glob(os.path.join(folder, '*.wav')), key=order_key)
-    saved = joblib.load('weights/blend8.joblib')
+    saved = joblib.load('weights/blend9.joblib')
     ex = Extractor()
     F = {k: [] for k in COMPONENTS}
     for p in paths:
