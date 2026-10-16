@@ -29,3 +29,7 @@ D1/exp2/*.log
 D2/weights/
 D2/*.log
 D2/experiments/
+A3/weights/
+A3/weights_private/
+A3/*.log
+A3/__pycache__/
